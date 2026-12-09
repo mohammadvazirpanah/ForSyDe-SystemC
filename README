@@ -27,3 +27,18 @@ DESCRIPTION
 INSTALLATION
 
  For information on how to install ForSyDe-SystemC see the INSTALL file.
+
+
+ROS CO-SIMULATION (branch ros-cosim)
+
+ Two wrappers connect ForSyDe-SystemC processes to ROS topics
+ (ROS Noetic, SystemC 2.3.3):
+
+  src/forsyde/sy_ros_wrapper.hpp   SY::roswrap (SY MoC)
+      example: examples/sy/ros_omni        omni robot, CSICC 2022
+  src/forsyde/sdf_ros_wrapper.hpp  SDF::sdf_roswrap (SDF/SADF MoC)
+      example: examples/sadf/dstarlite_3d  D*-Lite on TurtleBot3, M.Sc. thesis
+
+ The Gazebo worlds are in
+ <https://github.com/mohammadvazirpanah/forsyde-ros-gazebo-worlds>.
+ See examples/sadf/dstarlite_3d/SETUP_GUIDE.md for a full run.
