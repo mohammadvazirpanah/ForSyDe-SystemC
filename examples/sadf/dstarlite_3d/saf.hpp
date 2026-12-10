@@ -49,11 +49,11 @@ void saf_cds_func(scenario_type& new_scenario,
     new_scenario = (status == STOCK) ? REPLAN : NORMAL;
 }
 
-void saf_kss_func(tuple<scenario_type>& out,
+void saf_kss_func(tuple<vector<scenario_type>>& out,
                   const scenario_type& current_scenario,
                   const tuple<vector<monitor_state>>& inp)
 {
-    get<0>(out) = current_scenario;
+    get<0>(out)[0] = current_scenario;
 }
 
 #endif // SAF_HPP
