@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 # Scripts to read the introspection XML file and filter for each scenario based on the self-reporting information read from a named pipe.
+import os
 import subprocess
+F2DOT = os.environ.get('F2DOT', 'f2dot')
 import xml.etree.ElementTree as ET
 import ast
 import copy
@@ -21,7 +23,7 @@ tree = ET.parse(args.introspection_file)
 with open(args.output_file, 'w') as f:
     f.write(ET.tostring(tree.getroot(), encoding='utf8').decode('utf8'))
 # Convert to DOT
-subprocess.call(['python3', '/home/mohammad/f2dot3/f2dot', args.output_file])
+subprocess.call(['python3', F2DOT, args.output_file])
 
 # Open the self-reporting named pipe
 self_reporting_file = open(args.self_reporting_file, 'r')
@@ -63,7 +65,7 @@ for line in self_reporting_file:
     # Close the output file
     output_file.close()
     # Convert to DOT
-    subprocess.call(['python3', '/home/mohammad/f2dot3/f2dot', args.output_file])
+    subprocess.call(['python3', F2DOT, args.output_file])
 
 # Close the self-reporting named pipe
 self_reporting_file.close()

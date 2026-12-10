@@ -1,5 +1,6 @@
 
 #include <forsyde.hpp>
+#include <fcntl.h>
 #include "globals.hpp"
 #include "maze.hpp"
 #include "controller.hpp"
@@ -26,8 +27,8 @@ SC_MODULE(top)
     SADF::signal<sa_state_type> controller_self_control_inp;
 #ifdef FORSYDE_SELF_REPORTING
     // Communication pipes
-    FILE* report_pipe;      // Report pipe
-    int report_pipe_fd;     // Report pipe file descriptor
+    FILE* report_pipe = nullptr;      // Report pipe
+    int report_pipe_fd = 0;     // Report pipe file descriptor
 #endif
 
     SC_CTOR(top)

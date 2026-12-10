@@ -321,8 +321,12 @@ void controller_func(tuple<vector<cmd_type>,vector<controller_state>>& outs,
                 else{
                     int next;
                     for (next=0;next<DIRECTIONS;next++)
-                        if (&maze[mazegoal->y+dy[next]][mazegoal->x+dx[next]] == mazegoal->searchtree)
+                    {
+                        int ny = mazegoal->y+dy[next], nx = mazegoal->x+dx[next];
+                        if (ny >= 0 && ny < MAZEHEIGHT && nx >= 0 && nx < MAZEWIDTH &&
+                            &maze[ny][nx] == mazegoal->searchtree)
                             break;
+                    }
                     // move command to simulator
                     get<0>(outs)[0] = (cmd_type)next;
                     get<1>(outs)[0] = MOVECHECK;

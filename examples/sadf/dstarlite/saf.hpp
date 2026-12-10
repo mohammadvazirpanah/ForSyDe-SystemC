@@ -32,14 +32,14 @@ void saf_cds_func(sa_state_type& new_scenario,
 }
 
 
-void saf_kss_func(tuple<sa_state_type>& out,
+void saf_kss_func(tuple<vector<sa_state_type>>& out,
                 const sa_state_type& current_scenario,
                 const tuple<vector<controller_monitor_state>>& inp)
 {
     if (current_scenario == CONTROLLER_CHECK)
-        out = make_tuple(CONTROLLER_CHECK);
+        get<0>(out)[0] = CONTROLLER_CHECK;
     else
-        out = make_tuple(NORMAL);
+        get<0>(out)[0] = NORMAL;
 }
 
 
