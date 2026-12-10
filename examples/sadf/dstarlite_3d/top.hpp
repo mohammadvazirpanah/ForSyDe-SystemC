@@ -15,6 +15,7 @@
 #define TOP_HPP
 
 #include <forsyde.hpp>
+#include <fcntl.h>
 #include "forsyde/ros_hsdf_wrapper.hpp"
 #include "globals.hpp"
 #include "monitor.hpp"

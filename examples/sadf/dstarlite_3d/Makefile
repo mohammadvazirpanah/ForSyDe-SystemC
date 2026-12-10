@@ -2,9 +2,9 @@ MODULE     = main
 SRCS       = $(wildcard *.cpp)
 OBJS       = $(SRCS:.cpp=.o)
 
-SYSTEMC    = /deps/systemc
+SYSTEMC   ?= /deps/systemc
 TARGET_ARCH= linux64
-SFF        = /forsyde/src
+SFF       ?= ../../../src
 
 ROS_DISTRO ?= noetic
 ROS_ROOT   = /opt/ros/$(ROS_DISTRO)

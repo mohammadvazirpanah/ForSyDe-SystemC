@@ -114,8 +114,8 @@ void Scan_Callback(const sensor_msgs::LaserScan::ConstPtr& scan)
       oval1 = new T1;            // Output Value from Odom
       oval2 = new T2;            // Output Value from Scan
 
-      int argc;
-      char **argv; 
+      int argc = 0;
+      char **argv = nullptr;
 		  ros::init(argc, argv, "ForSyDe_HSDF_ROS_Wrapper");
       ros::start();
       n = new ros::NodeHandle;

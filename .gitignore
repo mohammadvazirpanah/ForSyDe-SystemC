@@ -1,19 +1,71 @@
-
-# Compiled binaries
+# Build artifacts (the example Makefiles under examples/*/ produce these;
+# the Makefiles themselves are tracked, everything they emit is not)
 *.o
-*.x
+*.d
 *.P
 run.x
-main
+gen/
 
-# Generated ForSyDe introspection files
-gen/*.xml
-gen/*.dot
-gen/forsyde.conf
+# Simulation / introspection run output
+*.dat
+*.tab
+*.output.*
+*.dot
+*.xml
+*.conf
+*.vcd
+*.pdf
+*.png
+*.zip
+sink_data.txt
 
-# ROS headers (available via ROS installation)
-src/forsyde/include/
+# Editor
+/.vscode/
 
-# IDE
+# Reference papers pulled in locally for review -- copyrighted, not ours to
+# distribute from this repository
+/resources/
+
+# Architecture-review working notes, not project content
+/prompt.txt
+
+# Discontinued tryout, superseded by the Phase-2/3 functional surface work
+src/forsyde/combinators.hpp
+
+# Unfinished alternate mp4dec implementations (C++ variant 3, and the
+# Haskell/Python reference models) -- not yet integrated
+examples/sadf/mp4dec/mp4dec3.hpp
+examples/sadf/mp4dec/top3.hpp
+examples/sadf/mp4dec/globals3.hpp
+examples/sadf/mp4dec/kernels3.hpp
+examples/sadf/mp4dec/detectors3.hpp
+examples/sadf/mp4dec/mp4dec-haskell.hpp
+examples/sadf/mp4dec/mp4dec-haskell2.hpp
+examples/sadf/mp4dec/mp4dec-python.hpp
+examples/sadf/mp4dec/mp4dec.hs
+examples/sadf/mp4dec/mp4dec.py
+
+# Not yet integrated
+/examples/sadf/ForSyDe-systemC-SmartHome/
+
+# Stray runtime capture, not source
+examples/sy/mulaccwrap/socket
+
+# Build/run output from the golden-file harness (tests/run_examples.sh)
+examples/mi/cruisecontrol/software/controller
+examples/sdf/toysdf_file/output.txt
+
+# sim_support.h unzips each FMU into a fresh fmuTmpXXXXXX/ (mkdtemp) next
+# to wherever the example runs, and never cleans it up on its own.
+fmuTmp*/
+
+# Failed/discontinued experiments -- confirmed not worth carrying forward
+/examples/sadf/sadf_tutorialMN-hide/
+
+# Decoded PCM written by examples/sdf/mp3decoder next to itself
+output.raw
+
+# ROS co-simulation examples
+*.x
 .vscode/
-gen/myenv/
+src/forsyde/include/

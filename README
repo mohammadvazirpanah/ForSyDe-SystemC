@@ -1,6 +1,14 @@
  ForSyDe's SystemC-embedded Domain Specific Language.
  ====================================================
 
+ NOTE: Active development has moved to ForSyDe-SystemC II, a C++20
+ consolidation and redesign that continues on from this project's v1.0
+ tag:
+ <https://github.com/SBU-CPS-Lab/ForSyDe-SystemC-II>.
+ This repository remains available as-is for existing projects that
+ depend on its current API.
+
+
 DESCRIPTION
 
  The ForSyDe (Formal System Design) methodology has been developed
@@ -13,9 +21,29 @@ DESCRIPTION
 
  For more information, API documentation, and tutorials please visit the
  ForSyDe's web page:
- <http://forsyde.ict.kth.se/>.
+ <https://forsyde.github.io/>.
 
 
 INSTALLATION
 
  For information on how to install ForSyDe-SystemC see the INSTALL file.
+
+
+ROS CO-SIMULATION (branch sadf-dstarlite-ros)
+
+ Two wrappers connect ForSyDe-SystemC processes to ROS topics
+ (ROS Noetic, SystemC 2.3.3):
+
+  src/forsyde/ros_sy_wrapper.hpp    SY::roswrap (SY MoC), CSICC 2022
+  src/forsyde/ros_hsdf_wrapper.hpp  SDF::sdf_roswrap (SDF/SADF MoC), M.Sc. thesis
+
+ Examples:
+
+  examples/sy/ros_omni              omni robot with the SY wrapper
+  examples/sadf/dstarlite_3d        D*-Lite on TurtleBot3 in Gazebo (thesis)
+  examples/sadf/dstarlite           D*-Lite on a 2D grid, no ROS (thesis)
+  examples/sadf/dstarlite_wrapper   early prototype of the SDF wrapper (incomplete)
+
+ The Gazebo worlds are in
+ <https://github.com/mohammadvazirpanah/forsyde-ros-gazebo-worlds>.
+ See examples/sadf/dstarlite_3d/SETUP_GUIDE.md for a full run.
