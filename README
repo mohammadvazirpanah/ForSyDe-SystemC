@@ -42,7 +42,6 @@ ROS CO-SIMULATION (branch sadf-dstarlite-ros)
   examples/sy/ros_omni              omni robot with the SY wrapper
   examples/sadf/dstarlite_3d        D*-Lite on TurtleBot3 in Gazebo (thesis)
   examples/sadf/dstarlite           D*-Lite on a 2D grid, no ROS (thesis)
-  examples/sadf/dstarlite_wrapper   early prototype of the SDF wrapper (incomplete)
 
  The Gazebo worlds are in
  <https://github.com/mohammadvazirpanah/forsyde-ros-gazebo-worlds>.
