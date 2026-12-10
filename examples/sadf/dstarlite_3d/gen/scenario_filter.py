@@ -2,13 +2,14 @@
 # Reads the introspection XML and filters active signals per scenario
 # from the FORSYDE_SELF_REPORTING named pipe, then regenerates the DOT graph.
 # Only regenerates when token rates actually change (avoids redundant updates).
+import os
 import subprocess
 import xml.etree.ElementTree as ET
 import ast
 import copy
 import argparse
 
-F2DOT = '/home/mohammad/OLD-HOME/f2dot3/f2dot'
+F2DOT = os.environ.get('F2DOT', 'f2dot')
 
 parser = argparse.ArgumentParser(
     description='Filter introspection XML per scenario from self-reporting pipe.')
